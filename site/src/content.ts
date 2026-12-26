@@ -36,13 +36,44 @@ export interface NavItem {
   children?: readonly NavChild[];
 }
 
+export interface HeroAction {
+  label: string;
+  href: string;
+  variant?: "primary" | "secondary" | "ghost";
+}
+
+export interface HeroTrace {
+  title: string;
+  badge: string;
+  lines: readonly string[];
+}
+
 export type Section = { style?: SectionStyle } & (
-  | { kind: "hero"; headline: string; sub: string }
+  | {
+      kind: "hero";
+      kicker?: string;
+      headline: string;
+      sub: string;
+      actions?: readonly HeroAction[];
+      clarifier?: string;
+      trace?: HeroTrace;
+    }
   | { kind: "features"; headline?: string; features: readonly { title: string; body: string }[] }
   | { kind: "text"; headline?: string; sub?: string; points?: readonly string[] }
   | { kind: "flow"; headline: string; sub: string; nodes: readonly { name: string; body: string }[] }
   | { kind: "cta"; headline: string; sub: string; links: readonly { label: string; href: string }[] }
 );
+
+export const ROUTE_ALIASES: Record<string, string> = {
+  "/services": "/how-it-works",
+  "/insights": "/architecture",
+  "/term": "/web-term",
+  "/terminal": "/web-term"
+};
+
+export function canonicalRoute(route: string): string {
+  return ROUTE_ALIASES[route] ?? route;
+}
 
 export interface Page {
   route: string;
@@ -82,5 +113,6 @@ export const footerLinks = (resolved.footer?.links ?? []).filter((link) => link.
 export const pages = resolved.pages as readonly Page[];
 
 export function findPage(route: string): Page | undefined {
-  return pages.find((page) => page.route === route);
+  const target = canonicalRoute(route);
+  return pages.find((page) => page.route === target);
 }

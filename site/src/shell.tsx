@@ -1,6 +1,6 @@
-import { lazy, Suspense, useEffect } from "react";
-import { ACCOUNT_PAGES, AccountChip, LoginPanel, MODERATION_ROUTE, PEOPLE_ROUTE } from "./auth";
-import { footerLinks, nav, site } from "./content";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { ACCOUNT_PAGES, AccountMenu, MODERATION_ROUTE, PEOPLE_ROUTE } from "./auth";
+import { canonicalRoute, footerLinks, nav, site } from "./content";
 import { DevlogPage } from "./devlog";
 import { AsciiBrand, AsciiHero, SeaBackdrop } from "./effects";
 import { PrivacyPage, TermsPage } from "./legal";
@@ -32,12 +32,49 @@ function NavIcon({ name }: { name?: string }) {
 }
 
 function Nav({ route }: { route: string }) {
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const activeRoute = canonicalRoute(route);
+
+  useEffect(() => {
+    setOpenMenu(null);
+  }, [route]);
+
+  useEffect(() => {
+    if (!openMenu) return;
+    function onPointerDown(event: MouseEvent) {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setOpenMenu(null);
+      }
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpenMenu(null);
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openMenu]);
+
+  const toggle = (key: string) => setOpenMenu((prev) => (prev === key ? null : key));
+
   return (
-    <nav className="pf-nav" aria-label="Main">
+    <nav className={`pf-nav${openMenu ? " has-open-menu" : ""}`} aria-label="Primary" ref={navRef}>
       {nav.map((item) =>
         item.children ? (
-          <div className="pf-nav-group" key={item.label}>
-            <button className="pf-nav-link pf-nav-trigger" type="button" aria-haspopup="true">
+          <div
+            className={`pf-nav-group${openMenu === item.label ? " is-open" : ""}`}
+            key={item.label}
+          >
+            <button
+              className="pf-nav-link pf-nav-trigger"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={openMenu === item.label}
+              onClick={() => toggle(item.label)}
+            >
               <NavIcon name={item.icon} />
               <span className="pf-nav-label">{item.label}</span>
               <span className="pf-nav-caret" aria-hidden="true">▾</span>
@@ -48,7 +85,8 @@ function Nav({ route }: { route: string }) {
                   className="pf-nav-dropdown-link"
                   key={child.route}
                   to={child.route}
-                  aria-current={child.route === route ? "page" : undefined}
+                  onClick={() => setOpenMenu(null)}
+                  aria-current={canonicalRoute(child.route) === activeRoute ? "page" : undefined}
                 >
                   {child.label}
                 </Link>
@@ -60,36 +98,47 @@ function Nav({ route }: { route: string }) {
             className="pf-nav-link"
             key={item.label}
             to={item.route ?? "/"}
-            aria-current={item.route === route ? "page" : undefined}
+            onClick={() => setOpenMenu(null)}
+            aria-current={item.route && canonicalRoute(item.route) === activeRoute ? "page" : undefined}
           >
             {item.label}
           </Link>
         )
       )}
-      <AccountChip />
+      <AccountMenu
+        open={openMenu === "__account__"}
+        onToggle={() => toggle("__account__")}
+        onClose={() => setOpenMenu(null)}
+      />
     </nav>
   );
 }
 
 export function Shell() {
   const route = useRoute();
-  const page = pageFor(route);
-  const isTerminal = route === "/term";
-  const isSkills = route === "/skills";
-  const isDevlog = route === "/devlog";
-  const isSubmit = route === SUBMIT_ROUTE;
+  const resolvedRoute = canonicalRoute(route);
+  const page = pageFor(resolvedRoute);
+  const isTerminal = resolvedRoute === "/web-term";
+  const isSkills = resolvedRoute === "/skills";
+  const isDevlog = resolvedRoute === "/devlog";
+  const isSubmit = resolvedRoute === SUBMIT_ROUTE;
   const postSlug = !isSubmit && route.startsWith(`${POSTS_ROUTE}/`) ? route.slice(POSTS_ROUTE.length + 1) : null;
-  const account = ACCOUNT_PAGES[route];
-  const legal = route === "/privacy" ? { title: "Privacy", Page: PrivacyPage } : route === "/terms" ? { title: "Terms", Page: TermsPage } : null;
+  const account = ACCOUNT_PAGES[resolvedRoute];
+  const legal =
+    resolvedRoute === "/privacy"
+      ? { title: "Privacy", Page: PrivacyPage }
+      : resolvedRoute === "/terms"
+        ? { title: "Terms", Page: TermsPage }
+        : null;
   const handle = route.startsWith(`${PEOPLE_ROUTE}/`) ? route.slice(PEOPLE_ROUTE.length + 1) : null;
   const plain =
     account ??
     legal ??
-    (route === MODERATION_ROUTE ? { title: "Moderation", Page: ModerationPage } : null) ??
+    (resolvedRoute === MODERATION_ROUTE ? { title: "Moderation", Page: ModerationPage } : null) ??
     (handle ? { title: `@${handle}`, Page: () => <PublicProfilePage handle={handle} /> } : null);
 
   const title = isTerminal
-    ? `Terminal · ${site.title}`
+    ? `Web term · ${site.title}`
     : isSkills || isSubmit || postSlug
       ? `Skills & Tools · ${site.title}`
     : isDevlog
@@ -106,11 +155,15 @@ export function Shell() {
 
   useEffect(() => {
     document.title = title;
-  }, [title]);
+    const link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (link) {
+      link.href = `https://imagoro.net${resolvedRoute === "/" ? "/" : resolvedRoute}`;
+    }
+  }, [title, resolvedRoute]);
 
   return (
     <div className={isTerminal ? "pf-shell pf-shell-term" : "pf-shell"}>
-      <SeaBackdrop route={route} />
+      <SeaBackdrop route={resolvedRoute} />
       <header className="pf-header">
         <Link className="pf-brand" to="/">
           <AsciiBrand
@@ -145,7 +198,7 @@ export function Shell() {
         ) : plain ? (
           <plain.Page />
         ) : page ? (
-          <PageView page={page} aside={page.route === "/" ? <LoginPanel /> : null} />
+          <PageView page={page} />
         ) : (
           <NotFound route={route} />
         )}
@@ -156,7 +209,7 @@ export function Shell() {
         <div className="pf-footer-links">
           {footerLinks.map((link) =>
             link.href.startsWith("/") ? (
-              <Link key={link.href} className="pf-nav-link" to={link.href} aria-current={link.href === route ? "page" : undefined}>
+              <Link key={link.href} className="pf-nav-link" to={link.href} aria-current={canonicalRoute(link.href) === resolvedRoute ? "page" : undefined}>
                 {link.label}
               </Link>
             ) : (

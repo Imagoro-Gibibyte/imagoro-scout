@@ -6,11 +6,17 @@ import { Link } from "./router";
 
 const NotFoundGame = lazy(() => import("./game/NotFoundGame").then((module) => ({ default: module.NotFoundGame })));
 
-function CtaLink({ label, href }: { label: string; href: string }) {
+function CtaLink({ label, href, variant = "primary" }: { label: string; href: string; variant?: "primary" | "secondary" | "ghost" }) {
   const internal = href.startsWith("/");
+  const cls =
+    variant === "secondary"
+      ? "pf-btn pf-btn-secondary"
+      : variant === "ghost"
+        ? "pf-btn pf-btn-ghost"
+        : "pf-btn";
   return (
     <a
-      className="pf-btn"
+      className={cls}
       href={href}
       {...(internal ? {} : { target: "_blank", rel: "noreferrer noopener" })}
     >
@@ -22,15 +28,44 @@ function CtaLink({ label, href }: { label: string; href: string }) {
 function SectionView({ section, index }: { section: Section; index: number }) {
   const f = (element: string) => formatAttrs(section.style, index, element);
   switch (section.kind) {
-    case "hero":
+    case "hero": {
+      const hasSplit = Boolean(section.trace);
       return (
-        <section className="pf-section pf-hero" {...f("tile")}>
-          <h1 {...f("headline")}>{section.headline}</h1>
-          <p className="pf-sub" {...f("sub")}>
-            {section.sub}
-          </p>
+        <section
+          className={hasSplit ? "pf-section pf-hero pf-hero-split" : "pf-section pf-hero"}
+          aria-labelledby={index === 0 ? "pf-hero-heading" : undefined}
+          {...f("tile")}
+        >
+          <div className="pf-hero-copy">
+            {section.kicker ? <p className="pf-hero-kicker">{section.kicker}</p> : null}
+            <h1 id={index === 0 ? "pf-hero-heading" : undefined} {...f("headline")}>
+              {section.headline}
+            </h1>
+            <p className="pf-sub" {...f("sub")}>
+              {section.sub}
+            </p>
+            {section.actions && section.actions.length > 0 ? (
+              <div className="pf-cta-links pf-hero-actions">
+                {section.actions.map((action) => (
+                  <CtaLink key={action.href} label={action.label} href={action.href} variant={action.variant} />
+                ))}
+              </div>
+            ) : null}
+            {section.clarifier ? <p className="pf-hero-clarifier">{section.clarifier}</p> : null}
+          </div>
+
+          {section.trace ? (
+            <div className="pf-hero-trace" role="region" aria-label="Example Policy Execution Trace">
+              <div className="pf-trace-bar">
+                <span className="pf-trace-title">{section.trace.title}</span>
+                <span className="pf-trace-badge">{section.trace.badge}</span>
+              </div>
+              <pre className="pf-trace-log">{section.trace.lines.join("\n")}</pre>
+            </div>
+          ) : null}
         </section>
       );
+    }
 
     case "features":
       return (
@@ -133,11 +168,11 @@ function NotFoundText({ route }: { route: string }) {
         <Link to="/" className="pf-btn">
           home
         </Link>
-        <Link to="/services" className="pf-btn">
-          /services
+        <Link to="/how-it-works" className="pf-btn">
+          /how-it-works
         </Link>
-        <Link to="/insights" className="pf-btn">
-          /insights
+        <Link to="/architecture" className="pf-btn">
+          /architecture
         </Link>
         <Link to="/why" className="pf-btn">
           /why
@@ -148,8 +183,8 @@ function NotFoundText({ route }: { route: string }) {
         <Link to="/devlog" className="pf-btn">
           /devlog
         </Link>
-        <Link to="/term" className="pf-btn">
-          /term
+        <Link to="/web-term" className="pf-btn">
+          /web-term
         </Link>
         <Link to="/contact" className="pf-btn">
           /contact

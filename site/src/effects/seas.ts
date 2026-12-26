@@ -23,7 +23,7 @@ export const SEAS: Record<string, MicroSlatsProps> = {
     swirl: 0,
     trail: 4
   },
-  "/services": {
+  "/how-it-works": {
     backgroundColor: "#000000",
     color: "#00c9c7",
     chop: 0.6,
@@ -47,7 +47,7 @@ export const SEAS: Record<string, MicroSlatsProps> = {
     swirl: 0,
     trail: 4
   },
-  "/insights": {
+  "/architecture": {
     backgroundColor: "#000000",
     color: "#00c9c7",
     chop: 1,
@@ -96,4 +96,4 @@ export const DEFAULT_SEA: MicroSlatsProps = {
 SEAS["/skills"] = { ...DEFAULT_SEA, gap: 2, preset: "swell", speed: 0.8 };
 SEAS["/devlog"] = { ...DEFAULT_SEA, gap: 5, slatHeight: 38 };
 SEAS["/contact"] = { ...DEFAULT_SEA, preset: "signal", speed: 0.8 };
-SEAS["/term"] = { ...DEFAULT_SEA, speed: 0.3 };
+SEAS["/web-term"] = { ...DEFAULT_SEA, speed: 0.3 };

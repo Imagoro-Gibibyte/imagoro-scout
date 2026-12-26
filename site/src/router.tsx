@@ -104,6 +104,7 @@ export function Link({
   to: string;
   className?: string;
   children: ReactNode;
+  onClick?: () => void;
   "aria-current"?: "page";
 }) {
   return (

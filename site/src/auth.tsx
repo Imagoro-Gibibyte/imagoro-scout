@@ -130,23 +130,286 @@ function PrivacyNote() {
   );
 }
 
-/** The header's account link: the profile picture (or initials) and Profile when signed in. */
-export function AccountChip() {
+function roleLabel(role: Tier): string {
+  if (role === "admin") return "Admin";
+  if (role === "moderator") return "Moderator";
+  return "Member (Public Read / Post Owner)";
+}
+
+/**
+ * Header account dropdown popover: handles both signed-out (Sign in / Create account tabs)
+ * and signed-in (handle, role, verification status, JSON export, sign-out) states.
+ */
+export function AccountMenu({
+  open,
+  onToggle,
+  onClose
+}: {
+  open: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+}) {
   const value = useMe();
-  if (value === undefined) return null;
-  if (!value) {
-    return (
-      <Link className="pf-nav-link" to={LOGIN_ROUTE}>
-        Sign in
-      </Link>
-    );
+  const [tab, setTab] = useState<"login" | "register">("login");
+  const [busy, setBusy] = useState(false);
+  const [reasons, setReasons] = useState<Rejection[]>([]);
+
+  useEffect(() => {
+    if (!open) setReasons([]);
+  }, [open]);
+
+  function switchTab(next: "login" | "register") {
+    setTab(next);
+    setReasons([]);
   }
+
+  async function submitLogin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setBusy(true);
+    setReasons([]);
+    const reply = await send("/api/auth/login", {
+      email: form.get("email"),
+      password: form.get("password")
+    });
+    setBusy(false);
+    if (!reply.ok) return setReasons(reply.reasons);
+    event.currentTarget.reset();
+    await refreshMe();
+  }
+
+  async function submitRegister(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    if (form.get("password") !== form.get("confirm")) {
+      return setReasons([{ field: "confirm", reason: "The passwords don't match." }]);
+    }
+    setBusy(true);
+    setReasons([]);
+    const reply = await send("/api/auth/register", {
+      email: form.get("email"),
+      password: form.get("password"),
+      displayName: form.get("displayName")
+    });
+    setBusy(false);
+    if (!reply.ok) return setReasons(reply.reasons);
+    event.currentTarget.reset();
+    await refreshMe();
+  }
+
+  async function signOut() {
+    setBusy(true);
+    await send("/api/auth/logout");
+    await refreshMe();
+    setBusy(false);
+    onClose();
+  }
+
+  const label = value
+    ? value.profile.handle
+      ? `@${value.profile.handle}`
+      : displayName(value)
+    : "Sign in";
+
   return (
-    <Link className="pf-nav-link pf-account-chip" to={PROFILE_ROUTE}>
-      <Avatar src={value.profile.avatar} name={displayName(value)} />
-      Profile
-    </Link>
+    <div className={`pf-nav-group pf-account-menu${open ? " is-open" : ""}`}>
+      <button
+        type="button"
+        className={`pf-nav-link pf-nav-trigger pf-account-trigger${value ? " pf-account-chip" : ""}`}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        aria-controls="pf-account-popover"
+        onClick={onToggle}
+      >
+        {value ? <Avatar src={value.profile.avatar} name={displayName(value)} /> : null}
+        <span className="pf-account-trigger-label">{label}</span>
+        <span className="pf-nav-caret" aria-hidden="true">▾</span>
+      </button>
+
+      {open ? (
+        <div
+          id="pf-account-popover"
+          className="pf-nav-dropdown pf-account-panel"
+          role="dialog"
+          aria-label={value ? "Account session" : "Sign in or create account"}
+        >
+          {value ? (
+            <div className="pf-session-view">
+              <div className="pf-session-header">
+                <div className="pf-session-identity">
+                  <Avatar src={value.profile.avatar} name={displayName(value)} />
+                  <strong className="pf-session-handle">
+                    {value.profile.handle ? `@${value.profile.handle}` : displayName(value)}
+                  </strong>
+                </div>
+                <div className="pf-session-badges">
+                  <span className={`pf-security-pill${value.account.emailVerified ? " pf-security-pill-ok" : ""}`}>
+                    {value.account.emailVerified ? "Verified" : "Unverified"}
+                  </span>
+                  <TierBadge tier={value.account.role} />
+                </div>
+              </div>
+
+              <dl className="pf-session-meta">
+                <div>
+                  <dt>Email</dt>
+                  <dd>{value.account.email}</dd>
+                </div>
+                <div>
+                  <dt>Role</dt>
+                  <dd>{roleLabel(value.account.role)}</dd>
+                </div>
+                <div>
+                  <dt>Session</dt>
+                  <dd>__Host-session (HttpOnly · Secure)</dd>
+                </div>
+              </dl>
+
+              <ul className="pf-session-actions">
+                <li>
+                  <Link to={PROFILE_ROUTE} onClick={onClose}>
+                    Profile &amp; settings
+                  </Link>
+                </li>
+                <li>
+                  <Link to={ACCOUNT_POSTS_ROUTE} onClick={onClose}>
+                    Your posts
+                  </Link>
+                </li>
+                {value.profile.public && value.profile.handle ? (
+                  <li>
+                    <Link to={`${PEOPLE_ROUTE}/${value.profile.handle}`} onClick={onClose}>
+                      Public profile (@{value.profile.handle})
+                    </Link>
+                  </li>
+                ) : null}
+                {isModerator(value) ? (
+                  <li>
+                    <Link to={MODERATION_ROUTE} onClick={onClose}>
+                      Moderation
+                    </Link>
+                  </li>
+                ) : null}
+                <li>
+                  <a href="/api/auth/account" download="imagoro-account.json" onClick={onClose}>
+                    Export account JSON
+                  </a>
+                </li>
+              </ul>
+
+              <button
+                type="button"
+                className="pf-btn pf-btn-danger pf-btn-full"
+                disabled={busy}
+                onClick={() => void signOut()}
+              >
+                {busy ? "Signing out…" : "Sign out (__Host-session)"}
+              </button>
+            </div>
+          ) : (
+            <div className="pf-login-box">
+              <div className="pf-login-tabs" role="tablist" aria-label="Account action">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "login"}
+                  className={`pf-tab-btn${tab === "login" ? " active" : ""}`}
+                  onClick={() => switchTab("login")}
+                >
+                  Sign in
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === "register"}
+                  className={`pf-tab-btn${tab === "register" ? " active" : ""}`}
+                  onClick={() => switchTab("register")}
+                >
+                  Create account
+                </button>
+              </div>
+
+              <Reasons reasons={reasons} />
+
+              {tab === "login" ? (
+                <form className="pf-dropdown-auth-form" onSubmit={(event) => void submitLogin(event)}>
+                  <label>
+                    <span>Email</span>
+                    <input name="email" type="email" autoComplete="email" required maxLength={254} />
+                  </label>
+                  <label>
+                    <span>Password</span>
+                    <input name="password" type="password" autoComplete="current-password" required />
+                  </label>
+                  <button className="pf-btn pf-btn-full" type="submit" disabled={busy}>
+                    {busy ? "Authenticating…" : "Authenticate"}
+                  </button>
+                  <p className="pf-dropdown-auth-links">
+                    <Link to={RESET_ROUTE} onClick={onClose}>
+                      Forgot password?
+                    </Link>
+                  </p>
+                </form>
+              ) : (
+                <form className="pf-dropdown-auth-form" onSubmit={(event) => void submitRegister(event)}>
+                  <label>
+                    <span>Email</span>
+                    <input name="email" type="email" autoComplete="email" required maxLength={254} />
+                  </label>
+                  <label>
+                    <span>Display name (optional)</span>
+                    <input name="displayName" autoComplete="nickname" maxLength={60} />
+                  </label>
+                  <label>
+                    <span>Password (12+ chars)</span>
+                    <input name="password" type="password" autoComplete="new-password" required minLength={12} maxLength={256} />
+                  </label>
+                  <label>
+                    <span>Confirm password</span>
+                    <input name="confirm" type="password" autoComplete="new-password" required minLength={12} maxLength={256} />
+                  </label>
+                  <label className="pf-dropdown-check">
+                    <input name="terms" type="checkbox" required />{" "}
+                    <span>
+                      I agree to the{" "}
+                      <Link to="/privacy" onClick={onClose}>
+                        privacy notice
+                      </Link>{" "}
+                      &amp;{" "}
+                      <Link to="/terms" onClick={onClose}>
+                        terms
+                      </Link>
+                      .
+                    </span>
+                  </label>
+                  <button className="pf-btn pf-btn-full" type="submit" disabled={busy}>
+                    {busy ? "Creating…" : "Create account"}
+                  </button>
+                </form>
+              )}
+
+              <p className="pf-muted pf-auth-footnote">
+                Reads are public. Accounts own submitted posts &amp; profiles.{" "}
+                <Link to="/privacy" onClick={onClose}>
+                  Privacy
+                </Link>{" "}
+                ·{" "}
+                <Link to="/terms" onClick={onClose}>
+                  Terms
+                </Link>
+              </p>
+            </div>
+          )}
+        </div>
+      ) : null}
+    </div>
   );
+}
+
+/** Legacy export kept for compatibility; header uses AccountMenu directly. */
+export function AccountChip() {
+  const [open, setOpen] = useState(false);
+  return <AccountMenu open={open} onToggle={() => setOpen((prev) => !prev)} onClose={() => setOpen(false)} />;
 }
 
 function LoginForm({ compact = false }: { compact?: boolean }) {

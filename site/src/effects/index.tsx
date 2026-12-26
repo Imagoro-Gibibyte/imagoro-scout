@@ -1,4 +1,5 @@
-import { Component, lazy, Suspense, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+import { canonicalRoute } from "../content";
 import { DEFAULT_SEA, SEAS } from "./seas";
 
 // three and ogl are large and purely decorative, so they load after the page does.
@@ -9,9 +10,24 @@ const MicroSlats = lazy(() => import("./MicroSlats.jsx"));
 const ASCII_CELL = 4;
 const ASCII_PLANE = 16;
 const HERO_PLANE_WIDTH = 170; // Shrinks long titles so they aren't clipped.
+const MOBILE_QUERY = "(max-width: 680px)";
 
 export const reducedMotion =
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function useIsMobile(): boolean {
+  const [mobile, setMobile] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia(MOBILE_QUERY).matches : false
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const update = () => setMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return mobile;
+}
 
 /** No WebGL, or a chunk that failed to load, leaves the page as it is without the effect. */
 class EffectBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
@@ -37,7 +53,7 @@ function Effect({ fallback = null, children }: { fallback?: ReactNode; children:
 
 /** Fixed behind the page, on every route. */
 export function SeaBackdrop({ route }: { route: string }) {
-  const sea = SEAS[route] ?? DEFAULT_SEA;
+  const sea = SEAS[canonicalRoute(route)] ?? DEFAULT_SEA;
   return (
     <Effect>
       <div aria-hidden="true" className="pf-sea">
@@ -47,19 +63,35 @@ export function SeaBackdrop({ route }: { route: string }) {
   );
 }
 
-/** The ASCII layer is decorative, so the real text stays available to screen readers. */
+/**
+ * The ASCII layer is decorative, so the real title stays available to screen readers.
+ * Below 680px the wide ASCII renderer is skipped and CSS shows a crisp monospace badge.
+ */
 export function AsciiBrand({ text, fallback }: { text: string; fallback: ReactNode }) {
+  const isMobile = useIsMobile();
   return (
-    <Effect fallback={fallback}>
-      <span aria-hidden="true" className="pf-brand-ascii">
-        <ASCIIText asciiFontSize={ASCII_CELL} planeBaseHeight={ASCII_PLANE} text={text} textColor="#00c9c7" />
+    <>
+      <span className="pf-sr-only">{text} — Agents do the work. Policy decides what they may touch.</span>
+      {!isMobile ? (
+        <span className="pf-brand-desktop" aria-hidden="true">
+          <Effect fallback={fallback}>
+            <span className="pf-brand-ascii">
+              <ASCIIText asciiFontSize={ASCII_CELL} planeBaseHeight={ASCII_PLANE} text={text} textColor="#00c9c7" />
+            </span>
+          </Effect>
+        </span>
+      ) : null}
+      <span className="pf-brand-mobile" aria-hidden="true">
+        <span className="pf-brand-mobile-title">*** {text.toUpperCase()} ***</span>
+        <span className="pf-brand-mobile-sub">GOVERNANCE-FIRST EXECUTION SUBSTRATE</span>
       </span>
-      <span className="pf-sr-only">{text}</span>
-    </Effect>
+    </>
   );
 }
 
 export function AsciiHero({ text }: { text: string }) {
+  const isMobile = useIsMobile();
+  if (isMobile) return null;
   return (
     <Effect>
       <div aria-hidden="true" className="pf-ascii-hero">

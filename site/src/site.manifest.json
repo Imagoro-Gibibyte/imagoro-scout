@@ -4,21 +4,21 @@
     "tagline": "A holistic workflow system, with one shared blackboard, and one agentic policy matrix governing it"
   },
   "nav": [
-    { "label": "Home", "route": "/" },
     {
       "label": "About us",
       "icon": "question",
       "children": [
-        { "label": "How it works", "route": "/services" },
-        { "label": "Architecture", "route": "/insights" },
-        { "label": "Why", "route": "/why" }
+        { "label": "Why", "route": "/why" },
+        { "label": "How it works", "route": "/how-it-works" },
+        { "label": "Architecture", "route": "/architecture" },
+        { "label": "Devlog", "route": "/devlog" }
       ]
     },
     {
       "label": "Tools",
       "icon": "harness",
       "children": [
-        { "label": "Web term", "route": "/terminal" },
+        { "label": "Web term", "route": "/web-term" },
         { "label": "Agent skills & tools", "route": "/skills" }
       ]
     },
@@ -40,8 +40,32 @@
       "sections": [
         {
           "kind": "hero",
+          "kicker": "DETERMINISTIC AGENTIC EXECUTION",
           "headline": "Agents do the work. Policy decides what they may touch.",
-          "sub": "Imagoro hosts agentic work end to end. Agents, tools and people act on one shared blackboard, and a single policy matrix is generated straight into the database rules — so every read and write, by anyone, is decided in one place. This site is a public view of that system, not a mockup of it."
+          "sub": "Models have no direct tools. Every proposal from Kao or Scout CLI passes through a compiled policy matrix, requires explicit operator approval before state mutation, and commits an immutable, hashed receipt to the shared Postgres blackboard.",
+          "actions": [
+            { "label": "Launch Interactive Policy Demo", "href": "/web-term", "variant": "primary" },
+            { "label": "Inspect Architecture", "href": "/architecture", "variant": "secondary" },
+            { "label": "Read Devlog", "href": "/devlog", "variant": "ghost" }
+          ],
+          "clarifier": "Public Console + Open Substrate: Read live system state without an account, sign in to submit posts and manage your profile, or self-host under Apache-2.0.",
+          "trace": {
+            "title": "kao-harness :: policy-gate-trace",
+            "badge": "FAIL-CLOSED",
+            "lines": [
+              "[01] PROPOSE   agent=\"scout-sec-01\" action=\"net.firewall.stage_rule\"",
+              "               target=\"edge-gw-02\" risk_tier=\"MUTATION_HIGH\"",
+              "",
+              "[02] EVALUATE  matrix=\"blackboard.acl_v4\" -> HOLD_FOR_OPERATOR",
+              "               reason: \"Host mutation requires FIDO2/TOTP receipt\"",
+              "",
+              "[03] APPROVE   operator=\"@staff\" auth=\"FIDO2_WEBAUTHN\"",
+              "               ttl=\"300s\" scope=\"single_envelope\"",
+              "",
+              "[04] COMMIT    postgres.blackboard tx=0x9f4c...e81a",
+              "               receipt_sha256=\"b7e21a...409c\" [VERIFIED]"
+            ]
+          }
         },
         {
           "kind": "features",
@@ -56,14 +80,14 @@
           "headline": "See the loop, then try the terminal",
           "sub": "The same build serves the pages and the browser terminal. The terminal defaults to an in-browser demo shell and points at a real pty agent when one is configured.",
           "links": [
-            { "label": "How it works", "href": "/services" },
-            { "label": "Open the terminal", "href": "/term" }
+            { "label": "How it works", "href": "/how-it-works" },
+            { "label": "Open the terminal", "href": "/web-term" }
           ]
         }
       ]
     },
     {
-      "route": "/services",
+      "route": "/how-it-works",
       "title": "How it works",
       "description": "The parts an agentic workflow runs on",
       "sections": [
@@ -99,7 +123,7 @@
       ]
     },
     {
-      "route": "/insights",
+      "route": "/architecture",
       "title": "Architecture",
       "description": "One policy matrix, one blackboard, one chokepoint between them",
       "sections": [
