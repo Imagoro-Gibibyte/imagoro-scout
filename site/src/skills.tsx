@@ -135,7 +135,7 @@ export function SkillsPage() {
     <article className="pf-page">
       <header className="pf-page-head">
         <h1>Skills &amp; Tools</h1>
-        <p className="pf-sub">Skills and tools for agents, ready to download and use with your own setup.</p>
+        <p className="pf-sub">Publishable agent skills, runtime extensions, and operator tools for the Imagoro ecosystem — ready to inspect, download, and integrate.</p>
       </header>
 
       <div className="pf-skill-filters">

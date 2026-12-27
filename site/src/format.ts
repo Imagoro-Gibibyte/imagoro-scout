@@ -24,6 +24,7 @@ export type SectionStyle = Record<string, ElementFormat>;
 /** The elements each section kind has, in display order. "tile" is the section itself. */
 export const ELEMENTS: Record<string, readonly string[]> = {
   hero: ["tile", "headline", "sub"],
+  scroller: ["tile", "headline", "sub", "cards"],
   features: ["tile", "headline", "cards"],
   text: ["tile", "headline", "sub", "points"],
   flow: ["tile", "headline", "sub", "steps"],

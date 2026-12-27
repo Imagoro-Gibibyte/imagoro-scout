@@ -71,7 +71,7 @@ export function AsciiBrand({ text, fallback }: { text: string; fallback: ReactNo
   const isMobile = useIsMobile();
   return (
     <>
-      <span className="pf-sr-only">{text} — Agents do the work. Policy decides what they may touch.</span>
+      <span className="pf-sr-only">{text} — Kao creates and acts, Scout keeps it all running.</span>
       {!isMobile ? (
         <span className="pf-brand-desktop" aria-hidden="true">
           <Effect fallback={fallback}>
@@ -83,7 +83,7 @@ export function AsciiBrand({ text, fallback }: { text: string; fallback: ReactNo
       ) : null}
       <span className="pf-brand-mobile" aria-hidden="true">
         <span className="pf-brand-mobile-title">*** {text.toUpperCase()} ***</span>
-        <span className="pf-brand-mobile-sub">GOVERNANCE-FIRST EXECUTION SUBSTRATE</span>
+        <span className="pf-brand-mobile-sub">KAO CREATES · SCOUT KEEPS IT RUNNING</span>
       </span>
     </>
   );

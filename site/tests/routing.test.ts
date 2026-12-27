@@ -42,15 +42,29 @@ describe("routes, aliases and navigation", () => {
     expect(tools?.children?.map((c) => c.route)).toEqual(["/web-term", "/skills"]);
   });
 
-  it("replaces the homepage hero with the governance trace", () => {
+  it("replaces the homepage hero with the Kao/Scout ecosystem copy and trace", () => {
     const home = findPage("/");
     const hero = home?.sections[0];
     expect(hero?.kind).toBe("hero");
     if (hero?.kind === "hero") {
-      expect(hero.kicker).toBe("DETERMINISTIC AGENTIC EXECUTION");
+      expect(hero.sub).toContain("Kao creates and acts, Scout keeps it all running.");
       expect(hero.actions?.map((a) => a.href)).toEqual(["/web-term", "/architecture", "/devlog"]);
       expect(hero.trace?.badge).toBe("FAIL-CLOSED");
       expect(hero.trace?.lines.join("\n")).toContain("[04] COMMIT");
+    }
+  });
+
+  it("includes the side-scrollable concept menu on the architecture page", () => {
+    const arch = findPage("/architecture");
+    const scroller = arch?.sections.find((s) => s.kind === "scroller");
+    expect(scroller?.kind).toBe("scroller");
+    if (scroller?.kind === "scroller") {
+      expect(scroller.items.map((i) => i.title)).toEqual([
+        "Imagoro Client Tools",
+        "Kao",
+        "Scout",
+        "Mesh & Shared Board"
+      ]);
     }
   });
 });

@@ -48,6 +48,14 @@ export interface HeroTrace {
   lines: readonly string[];
 }
 
+export interface ScrollerItem {
+  id: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  highlights?: readonly string[];
+}
+
 export type Section = { style?: SectionStyle } & (
   | {
       kind: "hero";
@@ -58,6 +66,7 @@ export type Section = { style?: SectionStyle } & (
       clarifier?: string;
       trace?: HeroTrace;
     }
+  | { kind: "scroller"; headline?: string; sub?: string; items: readonly ScrollerItem[] }
   | { kind: "features"; headline?: string; features: readonly { title: string; body: string }[] }
   | { kind: "text"; headline?: string; sub?: string; points?: readonly string[] }
   | { kind: "flow"; headline: string; sub: string; nodes: readonly { name: string; body: string }[] }

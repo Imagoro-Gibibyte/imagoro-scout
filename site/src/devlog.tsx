@@ -56,7 +56,7 @@ export function DevlogPage() {
     <article className="pf-page">
       <header className="pf-page-head">
         <h1>Devlog</h1>
-        <p className="pf-sub">What changed across the projects, newest first.</p>
+        <p className="pf-sub">Engineering releases, security milestones, and architecture updates across the Imagoro ecosystem.</p>
       </header>
 
       <div className="pf-skill-chips" role="group" aria-label="Filter by project">

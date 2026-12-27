@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "Imagoro",
-    "tagline": "A holistic workflow system, with one shared blackboard, and one agentic policy matrix governing it"
+    "tagline": "A mesh-oriented secure serving ecosystem — Kao creates and acts, Scout keeps it all running"
   },
   "nav": [
     {
@@ -36,19 +36,19 @@
     {
       "route": "/",
       "title": "Imagoro",
-      "description": "A holistic agentic workflow system: one shared blackboard for the work, one policy matrix for what it may touch",
+      "description": "A mesh-oriented secure serving ecosystem fueling human-focused machine learning and training. Kao creates and acts, Scout keeps it all running.",
       "sections": [
         {
           "kind": "hero",
-          "kicker": "DETERMINISTIC AGENTIC EXECUTION",
-          "headline": "Agents do the work. Policy decides what they may touch.",
-          "sub": "Models have no direct tools. Every proposal from Kao or Scout CLI passes through a compiled policy matrix, requires explicit operator approval before state mutation, and commits an immutable, hashed receipt to the shared Postgres blackboard.",
+          "kicker": "IMAGORO ECOSYSTEM",
+          "headline": "Secure and focus your workflow, or build something completely new.",
+          "sub": "A mesh-oriented secure serving ecosystem, fueling human-focused machine learning and training. Kao creates and acts, Scout keeps it all running.",
           "actions": [
-            { "label": "Launch Interactive Policy Demo", "href": "/web-term", "variant": "primary" },
-            { "label": "Inspect Architecture", "href": "/architecture", "variant": "secondary" },
+            { "label": "Try Web Term", "href": "/web-term", "variant": "primary" },
+            { "label": "Explore Architecture", "href": "/architecture", "variant": "secondary" },
             { "label": "Read Devlog", "href": "/devlog", "variant": "ghost" }
           ],
-          "clarifier": "Public Console + Open Substrate: Read live system state without an account, sign in to submit posts and manage your profile, or self-host under Apache-2.0.",
+          "clarifier": "Open Ecosystem + Live Console: Explore docs and tools without an account, sign in to share skills and posts, or deploy our open packages under Apache-2.0.",
           "trace": {
             "title": "kao-harness :: policy-gate-trace",
             "badge": "FAIL-CLOSED",
@@ -70,18 +70,18 @@
         {
           "kind": "features",
           "features": [
-            { "title": "One blackboard", "body": "Shared, typed state that agents write, the console edits and every other surface reads. There is one version of a run, not a per-agent copy of it." },
-            { "title": "One policy matrix", "body": "Every read, write and audit decision derives from a single matrix. The database rules are generated from it, never hand-edited, so the client and the server cannot drift apart." },
-            { "title": "Agents that leave a receipt", "body": "Kao is an MCP harness, not a script runner. A publish is a validated, hashed, enveloped transaction, so what an agent changed is verifiable after the fact." }
+            { "title": "Kao creates and acts", "body": "The creative and agentic half of Imagoro. Kao connects models, tools, and workflows so teams can build, train, and automate with clear human oversight and verifiable receipts." },
+            { "title": "Scout keeps it all running", "body": "The operational and security half. Scout watches hosts, screens untrusted input, routes live intelligence, and makes sure nothing changes a machine without explicit approval." },
+            { "title": "One shared board, any size mesh", "body": "Kao and Scout share one authoritative state board and one rulebook — whether everything runs on a single workstation or spreads across a multi-node mesh." }
           ]
         },
         {
           "kind": "cta",
-          "headline": "See the loop, then try the terminal",
-          "sub": "The same build serves the pages and the browser terminal. The terminal defaults to an in-browser demo shell and points at a real pty agent when one is configured.",
+          "headline": "See how Kao and Scout work together",
+          "sub": "Walk through how the workspace, Kao, and Scout fit together across any deployment size — or launch the interactive browser terminal.",
           "links": [
             { "label": "How it works", "href": "/how-it-works" },
-            { "label": "Open the terminal", "href": "/web-term" }
+            { "label": "Open Web term", "href": "/web-term" }
           ]
         }
       ]
@@ -89,35 +89,35 @@
     {
       "route": "/how-it-works",
       "title": "How it works",
-      "description": "The parts an agentic workflow runs on",
+      "description": "How Kao, Scout, and a shared mesh work together at any scale",
       "sections": [
         {
           "kind": "features",
-          "headline": "One loop, three parts",
+          "headline": "Two halves, one shared foundation",
           "features": [
-            { "title": "The harness is where agents act", "body": "Imagoro Kao exposes the system over MCP. Tools read, write and publish against the blackboard, and nothing reaches the database outside that surface." },
-            { "title": "The blackboard is where the work is", "body": "Shared, typed state that agents write, the console edits and every other surface reads, so there is one version of a run rather than a per-agent copy of it." },
-            { "title": "The policy is what makes it safe to open", "body": "One matrix becomes both the row-level rules and the harness's own capability checks — the same decision, enforced in two places that are proven equal." }
+            { "title": "Kao — create and automate", "body": "Imagoro Kao is the MCP execution harness where agents build and act. Models connect through curated tools against the shared board, leaving validated, hashed receipts for every change." },
+            { "title": "Scout — watch and protect", "body": "Scout keeps infrastructure and workflows safe and steady. It screens hostile text, coordinates security and routing intelligence, and enforces guarded execution so hosts only change after human sign-off." },
+            { "title": "One rulebook at the center", "body": "A single compiled policy matrix generates both database row-level rules and runtime capability checks — so Kao, Scout, and every operator console enforce the exact same boundaries." }
           ]
         },
         {
           "kind": "text",
-          "headline": "Where each part runs",
-          "sub": "Three small machines on one private mesh. Inference engines listen only on loopback and are reached through keyed gates; the blackboards are mesh-only. Each part stays on the tier that can carry it.",
+          "headline": "One machine or a whole mesh — node count doesn't matter",
+          "sub": "Imagoro separates logical security planes rather than hardcoding fixed servers. Keyed gates, scoped role tokens, and row-level ACLs keep the exact same guarantees whether you run on one workstation, a small cluster, or a distributed fleet.",
           "points": [
-            "The hub — the blackboards, the hazard sources, the map and routing backend, the small nav specialists, and the web edge.",
-            "The agent box — the harness and its agents, the security crew, and the collectors.",
-            "The workstation — heavy inference, and the operator consoles."
+            "Shared state & control plane — the Postgres blackboard, domain services, and policy enforcement over private transport; co-locate everything on one host or isolate onto dedicated nodes.",
+            "Kao & Scout runners — creative workflows, training loops, security crews, and collectors scale horizontally by role without widening database or host permissions.",
+            "Serving & operator consoles — inference engines bind loopback behind keyed gates wherever GPUs live, while human workspaces connect through a single gateway."
           ]
         },
         {
           "kind": "text",
-          "headline": "What this repository is",
-          "sub": "This is the public portfolio. It holds working, tested code for the pieces that stand alone, plus write-ups of the whole system. The harness source and the deployment are described rather than published.",
+          "headline": "An open ecosystem",
+          "sub": "Imagoro publishes tested core packages and reference specifications under Apache-2.0, while proprietary harness internals and operator deployment configs stay private.",
           "points": [
-            "The serving gates, the security-suite core, the hazard-source library and the UI core, each with its tests.",
-            "Write-ups by role: the hub, the agent box, the workstation, the mesh.",
-            "A running log of what changed and why."
+            "Standalone runtime packages — serving gates, security-suite control plane, hazard-source ingestion, and composable UI core, each backed by automated test suites.",
+            "Reference architecture specs — transport boundaries, policy parity, model serving gates, and client-side broker safety.",
+            "Public engineering devlog — release milestones, security hardening notes, and design updates as the ecosystem grows."
           ]
         }
       ]
@@ -125,47 +125,91 @@
     {
       "route": "/architecture",
       "title": "Architecture",
-      "description": "One policy matrix, one blackboard, one chokepoint between them",
+      "description": "How Imagoro Client Tools, Kao, and Scout fit together — on one node or many",
       "sections": [
         {
+          "kind": "scroller",
+          "headline": "Ecosystem overview",
+          "sub": "Scroll sideways or pick a pillar below for a quick look at each part of Imagoro.",
+          "items": [
+            {
+              "id": "client-tools",
+              "eyebrow": "Human Workspace",
+              "title": "Imagoro Client Tools",
+              "summary": "Composable block interfaces, visual canvases, and operator consoles built on one manifest contract. Inspect live state, run dry-runs, and approve actions clearly without wrestling raw configs.",
+              "highlights": ["Composable Blocks", "Operator Consoles", "Client Policy Broker"]
+            },
+            {
+              "id": "kao",
+              "eyebrow": "Creates & Acts",
+              "title": "Kao",
+              "summary": "The agentic harness and creative engine. Kao gives models structured access to tools over MCP so you can automate workflows, drive machine learning and training loops, and commit work with verifiable receipts.",
+              "highlights": ["MCP Harness", "Workflows & Training", "Hashed Receipts"]
+            },
+            {
+              "id": "scout",
+              "eyebrow": "Keeps It All Running",
+              "title": "Scout",
+              "summary": "The operational and security counterpart. Scout watches hosts and external feeds, screens hostile input before models read it, routes real-time intelligence, and guards every host mutation behind human approval.",
+              "highlights": ["Security & Ops", "Input Screening", "Guarded Executors"]
+            },
+            {
+              "id": "mesh-board",
+              "eyebrow": "Any Node Count",
+              "title": "Mesh & Shared Board",
+              "summary": "Private mesh transport paired with one shared Postgres blackboard. Run every plane on a single machine or spread workloads across a fleet — the same compiled policy matrix and keyed gates govern every call.",
+              "highlights": ["Topology-Agnostic", "Shared Blackboard", "Keyed Serving Gates"]
+            }
+          ]
+        },
+        {
           "kind": "flow",
-          "headline": "The path a request takes",
-          "sub": "A block never calls the harness directly. Everything crosses one gateway, so auth, timeouts and error shaping live in a single place.",
+          "headline": "How a request moves",
+          "sub": "No UI block or agent calls backing services directly. Every request crosses a single gateway chokepoint so authentication, rate limits, timeouts, and error shaping live in one auditable place.",
           "nodes": [
-            { "name": "Client", "body": "A composable block GUI and a node canvas, built on one block contract." },
-            { "name": "Gateway", "body": "The one network chokepoint. Transport only; policy lives in the broker." },
-            { "name": "Harness", "body": "Kao exposes the system over MCP. Nothing reaches the database outside it." },
-            { "name": "Blackboard", "body": "Typed shared state, with row-level ACLs generated from the matrix." }
+            { "name": "Client", "body": "Composable block console and node canvas built on a single manifest contract." },
+            { "name": "Gateway", "body": "Single transport chokepoint; authentication and routing stay decoupled from policy logic." },
+            { "name": "Harness", "body": "Kao mediates MCP tool calls and capability checks. Nothing reaches storage around it." },
+            { "name": "Blackboard", "body": "Typed shared state with row-level ACLs compiled directly from the policy matrix." }
           ]
         },
         {
           "kind": "features",
-          "headline": "The client-side safety model",
+          "headline": "Node count doesn't matter",
           "features": [
-            { "title": "The broker is where policy runs", "body": "Confirmed intents and quick-run tool pills reach the gateway only through the broker. Before a request leaves the tab it checks the tool, the caller's role, the argument shapes, a rate window and an in-flight cap." },
-            { "title": "Dry runs never dispatch", "body": "Proposals are simulated. Writes and system controls need the operator's explicit confirmation, and the gateway stays transport-only." },
-            { "title": "Guard at every boundary", "body": "Strings crossing a UI, log or JSON boundary are collapsed to one line, with control and bidi characters stripped before anything renders." }
+            { "title": "Single host to multi-node fleet", "body": "Collapse the blackboard, Kao, Scout, inference gates, and console onto one machine for local workflows, or split them across dedicated nodes as throughput grows. Security boundaries and policy semantics never change." },
+            { "title": "Logical planes over fixed servers", "body": "Components address each other through scoped credentials and private mesh transport rather than assumed host layouts. Inference engines stay loopback-bound behind keyed gates regardless of how many nodes serve them." },
+            { "title": "Scale capacity without widening trust", "body": "Add GPU serving nodes, scale Kao or Scout runners, or isolate the control plane without re-authoring ACLs — every node inherits the exact same compiled matrix and fail-closed guarantees." }
+          ]
+        },
+        {
+          "kind": "features",
+          "headline": "Safety built into the workspace",
+          "features": [
+            { "title": "Broker-enforced client policy", "body": "Confirmed operator intents and tool actions reach the gateway only through the client broker, which validates tool identity, caller role, argument schemas, rate windows, and in-flight caps before dispatch." },
+            { "title": "Dry runs never mutate", "body": "Proposals simulate before execution. State mutations and system controls require explicit operator confirmation while the gateway stays strictly transport-only." },
+            { "title": "Sanitization at every boundary", "body": "Untrusted strings crossing UI, log, or JSON boundaries are normalized to single-line output with control and bidi override characters stripped before rendering." }
           ]
         },
         {
           "kind": "text",
-          "headline": "Six principles the system is built on",
+          "headline": "Six rules everything follows",
           "points": [
-            "Fail closed. Unknown role, engine, model, content shape or config is refused, not defaulted.",
-            "Agents don't act. Models have no tools; runners read and write the blackboard, and only a guarded executor changes a host, after a human approves.",
-            "Least visibility. Tokens are scoped per role, and dashboards use an observer role that never sees raw events.",
-            "Treat text as hostile. Anything from a log, a feed or a user is screened before a model reads it and escaped before a human does.",
-            "Determinism where it matters. Contract roles run at temperature 0 and answer in fixed formats, so a parser decides what happens next.",
-            "One lineage. Qwen3, Apache-2.0, everywhere, so a role behaves the same on any machine that serves it."
+            "Fail closed. Unknown roles, engines, models, content shapes, or configurations are rejected outright rather than defaulted.",
+            "Agents propose; executors commit. Models hold no direct tools; runners write proposals to the blackboard, and only a guarded executor mutates a host after human approval.",
+            "Least visibility. Credentials are scoped per role, and observability surfaces operate under observer roles that never see raw event payloads.",
+            "Treat external text as hostile. Data from logs, feeds, or users is screened before model ingestion and escaped before operator rendering.",
+            "Determinism where it matters. Contract roles run at temperature 0 with strict output schemas so deterministic parsers drive downstream execution.",
+            "Consistent model lineage. Standardized Apache-2.0 Qwen3 weights ensure a role behaves predictably across any node or cluster that serves it."
           ]
         },
         {
           "kind": "cta",
-          "headline": "Read the write-ups",
-          "sub": "The architecture and UI pages carry the details, including the parts that are described rather than published.",
+          "headline": "Dive into the technical specs",
+          "sub": "Review the full architecture documentation, serving boundaries, and composable UI contract published alongside the open packages.",
           "links": [
-            { "label": "Architecture", "href": "{REPO}/blob/main/docs/architecture.md" },
-            { "label": "UI ecosystem", "href": "{REPO}/blob/main/docs/ui.md" }
+            { "label": "Architecture spec", "href": "{REPO}/blob/main/docs/architecture.md" },
+            { "label": "UI ecosystem spec", "href": "{REPO}/blob/main/docs/ui.md" }
           ]
         }
       ]
@@ -173,43 +217,43 @@
     {
       "route": "/why",
       "title": "Why",
-      "description": "Mission and design philosophy: why Imagoro is built the way it is",
+      "description": "Why Imagoro pairs creative momentum with steady operational guardrails",
       "sections": [
         {
           "kind": "hero",
-          "headline": "Governance is the substrate, not a layer on top.",
-          "sub": "Most agent tooling hands the model capability and bolts governance on somewhere behind it. Imagoro does the opposite: the same matrix that grants a read is what generates the rule that permits the row, so an agent's capability is exactly the capability the policy already decided — and nothing widens by accident."
+          "headline": "Human-focused AI needs both momentum and guardrails.",
+          "sub": "Most AI setups either lock everything down so tightly nothing gets built, or hand models the keys and hope for the best. Imagoro splits the job cleanly: Kao gives you room to create and act, while Scout keeps the mesh secure and enforces the rules you set."
         },
         {
           "kind": "features",
-          "headline": "Why this shape",
+          "headline": "Built for people, enforced by policy",
           "features": [
-            { "title": "One matrix, no second source of truth", "body": "Every read, write and audit decision derives from a single policy matrix. The database rules are generated from it, never hand-edited, and a drift between the server and the harness is a failed gate rather than a runtime surprise." },
-            { "title": "Fail closed, not open", "body": "Category and kind pairs the matrix does not bind are denied with the same structured error on all three code paths. Reads are public, writes are staff-only, and audit access never widens alongside them." },
-            { "title": "An agentic surface that leaves a receipt", "body": "Kao is an MCP harness, not a script runner. A publish is a validated, hashed, enveloped transaction, so what an agent changed is verifiable after the fact and not merely asserted." },
-            { "title": "Agents don't act, runners do", "body": "Models have no tools. Runners read and write the blackboard, and only a guarded executor changes a host, after a human approves." }
+            { "title": "One rulebook, zero drift", "body": "Every read, write, and audit decision compiles from a single policy matrix. Database rules are generated rather than hand-edited, turning any mismatch between server and harness into a failed build gate instead of a live incident." },
+            { "title": "Fail closed everywhere", "body": "Any category or action not explicitly bound by the matrix returns the same structured denial across client, harness, and database. Public reads stay isolated from privileged writes and audit logs." },
+            { "title": "Work that leaves a receipt", "body": "Kao wraps agent activity in validated, hashed, enveloped transactions so teams can always verify what changed, who approved it, and under which policy version." },
+            { "title": "Reasoning stays separate from mutation", "body": "Models reason and propose; deterministic runners coordinate state on the shared board; Scout's guarded executors change a host only after explicit human sign-off." }
           ]
         },
         {
           "kind": "text",
-          "headline": "What the system actually is",
-          "sub": "The pieces, and where each one runs.",
+          "headline": "Inside the ecosystem",
+          "sub": "Modular pieces designed to run cleanly on one workstation or scale across a distributed mesh.",
           "points": [
-            "The client — a composable block GUI and a node canvas, with twelve block families on one manifest contract.",
-            "The harness — Imagoro Kao, the MCP/agentic harness. Its first rendition wraps the Scout CLI.",
-            "The blackboard — the Postgres store behind all of it, with row-level ACLs generated from that one matrix.",
-            "Auth — boot-time sign-in wiring: TOTP, plus FIDO2 physical keys.",
-            "Artifacts — a signed catalog with profiles and OTA, so a published artifact carries its own provenance.",
-            "Gates — the milestone suites. The client, harness and server tests all have to pass."
+            "Imagoro Client Tools — composable block interfaces and visual canvases spanning twelve block families on one manifest contract.",
+            "Kao — the MCP agentic harness that drives creative workflows, tools, and training loops.",
+            "Scout — the security, screening, routing, and operational guardrails that keep nodes running safely.",
+            "Shared board — typed Postgres state protected by row-level ACLs compiled from the policy matrix.",
+            "Hardware-backed sign-in — TOTP and FIDO2/WebAuthn operator verification for privileged state changes.",
+            "Signed catalog & verification gates — verifiable artifacts with OTA provenance and automated test suites across client, harness, and server."
           ]
         },
         {
           "kind": "text",
-          "headline": "Licensing",
-          "sub": "Apache-2.0 at the source root, with a NOTICE carrying attributions for mirrored and upstream material.",
+          "headline": "Open-source core",
+          "sub": "Core ecosystem packages ship under Apache-2.0 with explicit NOTICE attribution for upstream and mirrored components.",
           "points": [
-            "The repo family is referenced as dependencies rather than vendored into the tree.",
-            "The UI core is mirrored in for a self-contained workspace; the NOTICE records that origin."
+            "Modular package boundaries — serving gates, security core, hazard ingestion, and UI primitives are structured as standalone, testable modules.",
+            "Self-contained public workspace — published packages build and pass full test suites independently with zero private dependencies."
           ]
         }
       ]
@@ -217,14 +261,14 @@
     {
       "route": "/contact",
       "title": "Contact",
-      "description": "Source, issues, and where to verify the claims above",
+      "description": "Open-source packages, issue tracking, and ecosystem collaboration",
       "sections": [
         {
           "kind": "cta",
-          "headline": "Read the source",
-          "sub": "Every claim on this site is checkable in the source. Issues are open, and the test suites are what keep it honest.",
+          "headline": "Build something new with Imagoro",
+          "sub": "Browse the open-source packages, run the test suites locally, or open an issue to talk workflows, integrations, or mesh deployments.",
           "links": [
-            { "label": "This repository", "href": "{REPO}" },
+            { "label": "GitHub ecosystem", "href": "{REPO}" },
             { "label": "Open an issue", "href": "{REPO}/issues" }
           ]
         }

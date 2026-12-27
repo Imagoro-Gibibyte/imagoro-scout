@@ -448,8 +448,8 @@
 }
 
 .pf-hero-split h1 {
-  max-width: 18ch;
-  font-size: clamp(28px, 4.2vw, 44px);
+  max-width: 24ch;
+  font-size: clamp(26px, 3.8vw, 40px);
 }
 
 .pf-hero-actions {
@@ -587,6 +587,138 @@
 
 .pf-points li + li {
   margin-top: var(--spacing-s);
+}
+
+/* ---------- side-scrollable concept menu ---------- */
+
+.pf-scroller-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+}
+
+.pf-scroller-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-m);
+}
+
+.pf-scroller-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.pf-scroller-pill {
+  flex: none;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--chip-bg);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.pf-scroller-pill:hover {
+  color: var(--text-strong);
+  border-color: var(--teal);
+}
+
+.pf-scroller-pill.is-active {
+  background: rgba(0, 201, 199, 0.16);
+  border-color: var(--teal);
+  color: var(--text-strong);
+}
+
+.pf-scroller-arrows {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.pf-scroller-arrow {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pf-scroller-arrow:hover:not(:disabled) {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.pf-scroller-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pf-scroller-track {
+  display: flex;
+  flex-direction: row;
+  gap: var(--layout-card-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 2px;
+  padding: 4px 2px 14px;
+  scrollbar-color: rgba(0, 201, 199, 0.45) rgba(20, 28, 45, 0.5);
+  scrollbar-width: thin;
+}
+
+.pf-scroller-card {
+  flex: 0 0 min(360px, 86%);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.pf-scroller-card.is-active {
+  border-color: rgba(0, 201, 199, 0.7);
+  border-top-color: var(--teal);
+}
+
+.pf-scroller-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.pf-scroller-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: var(--spacing-m) 0 0;
+}
+
+.pf-scroller-tags li {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 16, 32, 0.65);
+  border: 1px solid var(--border);
+  color: var(--panel-title);
+  font-size: 12px;
 }
 
 /* ---------- flow ---------- */

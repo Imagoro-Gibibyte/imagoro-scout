@@ -1,16 +1,25 @@
 # Architecture
 
-## Machines and tiers
+## Topology-independent planes (node count doesn't matter)
 
-The lab is three machines on a WireGuard mesh. Cross-machine traffic goes over the mesh, inference engines listen only on loopback and are reached through keyed gates, and the security blackboard is mesh-only. (The nav services are still firewall-scoped rather than keyed; that changes with the nav pivot.)
+Imagoro separates **logical security planes**, not fixed machines. Every cross-plane boundary is enforced by private mesh transport, loopback-bound keyed inference gates, scoped role tokens, and row-level blackboard ACLs.
 
-| Role | GPU | Tier | Runs |
-|---|---|---|---|
-| **Hub** | 4 GB | edge | both blackboards, hazard sources, map/routing backend, the 4B nav specialists, security collector + executor, log export, web edge |
-| **Agent box** | 8 GB laptop GPU | light | the Kao harness and its agents, the security crew (8 roles on 8B weights, manager included), the nav crew runner, collector + executor |
-| **Workstation** | 16 GB (RDNA 4) | heavy | heavy inference: vLLM for Kao's manager roles *or* Ollama for third-party harnesses; the Kao console and the Security Console |
+Because policy lives in a single compiled matrix rather than host layouts, the exact same system runs:
+- **Single-node** — all planes co-located on one workstation for local development or compact edge deployments.
+- **Multi-node mesh** — control plane, harness runners, and inference split across a few specialized nodes.
+- **Distributed fleet** — independent horizontal scaling of agent runners, inference pools, and domain services without re-authoring ACLs or widening trust.
 
-Two design rules came out of running it. **Heavy inference runs on the workstation:** the 8 GB box's context windows are too small for it, so Kao's agents stay on the agent box and call the workstation's vLLM over the mesh. **The security suite runs entirely on the hub and agent box**, so it keeps working when the workstation is off; the workstation only holds its console. Each project ships its own console ([update](../updates/2026-10-30-kao-on-vllm.md)).
+| Logical plane | Workload tier | Responsibilities |
+|---|---|---|
+| **Control plane & blackboard** | edge / always-on | shared blackboards, hazard sources, map/routing backend, lightweight specialists, collectors + guarded executors, log export, web edge |
+| **Execution harness & runners** | light / scalable | the Kao MCP harness and its agents, the security crew, domain crew runners, local collectors + executors |
+| **Inference & operator consoles** | heavy / on-demand | high-context inference behind keyed gates (e.g. vLLM or Ollama on GPU nodes), plus operator consoles (Kao Console, Security Console) |
+
+### Reference multi-node placement
+
+In our reference three-node mesh deployment, workloads map cleanly to available hardware without changing policy semantics:
+- **Heavy inference stays decoupled from runners:** high-context manager roles call dedicated GPU inference over private mesh through keyed gates, while agent runners stay lightweight and portable.
+- **Always-on control plane:** the security blackboard and core runners operate independently of heavyweight GPU nodes, so monitoring and policy enforcement continue uninterrupted when heavy compute is offline. Each surface ships its own operator console ([update](../updates/2026-10-30-kao-on-vllm.md)).
 
 ## Data flow
 

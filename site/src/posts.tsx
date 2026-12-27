@@ -411,7 +411,7 @@ export function SubmitPage() {
     <article className="pf-page">
       <header className="pf-page-head">
         <h1>Submit a post</h1>
-        <p className="pf-sub">Posts are screened automatically, then reviewed by hand before they're published.</p>
+        <p className="pf-sub">Submissions pass automated security screening and human review before publishing to the ecosystem catalog.</p>
       </header>
       {reasons.length > 0 ? (
         <ul className="pf-post-errors" role="alert">
