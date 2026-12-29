@@ -229,6 +229,62 @@
   cursor: not-allowed;
 }
 
+.add-menu-divider {
+  height: 1px;
+  margin: 4px 2px;
+  background: var(--border);
+}
+
+/* ---------- quick-command bar (Tier 1 demo) ---------- */
+
+.term-quickbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(14, 22, 38, 0.72);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  flex: none;
+}
+
+.term-quickbar-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  flex: none;
+}
+
+.term-quick-btn {
+  flex: none;
+  padding: 3px 9px;
+  border: 1px solid rgba(0, 201, 199, 0.32);
+  border-radius: var(--radius-pill);
+  background: rgba(14, 116, 144, 0.16);
+  color: var(--text-body);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.term-quick-btn:hover {
+  border-color: var(--teal);
+  background: rgba(0, 201, 199, 0.2);
+  color: var(--text-strong);
+}
+
+@media (max-width: 680px) {
+  .term-topbar {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+  }
+}
+
 /* ---------- terminals ---------- */
 
 .term-area {

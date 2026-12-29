@@ -15,9 +15,10 @@ interface Props {
   /** Only the active tab is visible; the others stay mounted but hidden. */
   active: boolean;
   onExit: (id: string) => void;
+  onRegisterRunner?: (id: string, run: ((command: string) => void) | null) => void;
 }
 
-export function TerminalView({ session, active, onExit }: Props) {
+export function TerminalView({ session, active, onExit, onRegisterRunner }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const termRef = useRef<XTerm | null>(null);
   const fitRef = useRef<FitAddon | null>(null);
@@ -58,12 +59,17 @@ export function TerminalView({ session, active, onExit }: Props) {
     if (session.kind === "demo") {
       const demo = new DemoShell((s) => term.write(s));
       setState("demo");
-      setLabel("demo shell (no backend)");
+      setLabel("Tier 1 · local policy demo (zero backend)");
       demo.start();
+      onRegisterRunner?.(session.id, (cmd) => {
+        demo.runSnippet(cmd);
+        term.focus();
+      });
       const sub = term.onData((d) => demo.input(d));
       const ro = new ResizeObserver(() => fitAndResize());
       ro.observe(host);
       return () => {
+        onRegisterRunner?.(session.id, null);
         sub.dispose();
         ro.disconnect();
         term.dispose();
