@@ -5,6 +5,7 @@ import { reducedMotion } from "./effects";
 import { Link } from "./router";
 
 const NotFoundGame = lazy(() => import("./game/NotFoundGame").then((module) => ({ default: module.NotFoundGame })));
+const HeroTerminal = lazy(() => import("./term/HeroTerminal").then((module) => ({ default: module.HeroTerminal })));
 
 function ConceptScroller({
   items,
@@ -169,13 +170,19 @@ function SectionView({ section, index }: { section: Section; index: number }) {
           </div>
 
           {section.trace ? (
-            <div className="pf-hero-trace" role="region" aria-label="Example Policy Execution Trace">
-              <div className="pf-trace-bar">
-                <span className="pf-trace-title">{section.trace.title}</span>
-                <span className="pf-trace-badge">{section.trace.badge}</span>
-              </div>
-              <pre className="pf-trace-log">{section.trace.lines.join("\n")}</pre>
-            </div>
+            <Suspense
+              fallback={
+                <div className="pf-hero-trace" role="region" aria-label="Interactive Policy Terminal">
+                  <div className="pf-trace-bar">
+                    <span className="pf-trace-title">{section.trace.title}</span>
+                    <span className="pf-trace-badge">{section.trace.badge}</span>
+                  </div>
+                  <pre className="pf-trace-log">{section.trace.lines.join("\n")}</pre>
+                </div>
+              }
+            >
+              <HeroTerminal title={section.trace.title} badge={section.trace.badge} />
+            </Suspense>
           ) : null}
         </section>
       );

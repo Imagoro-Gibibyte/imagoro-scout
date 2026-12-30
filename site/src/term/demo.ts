@@ -225,6 +225,13 @@ const BANNER = [
   ""
 ].join("\r\n");
 
+const COMPACT_BANNER = [
+  `${C.teal}${C.bold}kao-harness${C.reset} ${C.dim}·${C.reset} ${C.blue}${C.bold}scout-guard${C.reset}  ${C.dim}(${MATRIX_VERSION} · local, zero backend)${C.reset}`,
+  `${C.dim}[01] tx-0001  net.firewall.stage_rule -> ${C.green}COMMITTED [VERIFIED]${C.reset}`,
+  `${C.dim}Click a command above or type \`tutorial\` / \`help\` (Tab autocompletes).${C.reset}`,
+  ""
+].join("\r\n");
+
 export interface DemoEngineState {
   nodeCount: 1 | 3 | 6;
   nextTxNum: number;
@@ -582,7 +589,14 @@ export class PolicyDemoEngine {
       return [`${C.bold}Shared Blackboard Ledger (${this.state.transactions.length} entries)${C.reset}`, ...rows].join("\r\n");
     }
 
-    const txId = args[1];
+    let txId = args[1];
+    if (!txId && (sub === "approve" || sub === "reject")) {
+      const pending = this.state.transactions.find((t) => t.status === "PENDING_APPROVAL");
+      if (!pending) {
+        return `${C.amber}board: no pending proposals to ${sub}.${C.reset} Run ${C.teal}kao propose net.firewall.stage_rule --target edge-gw-02${C.reset} first.`;
+      }
+      txId = pending.id;
+    }
     if (!txId) {
       return `usage: board ${sub} <tx-id>  (run \`board list\` to see ids)`;
     }
@@ -677,10 +691,17 @@ export class DemoShell {
   private readonly engine = new PolicyDemoEngine();
   private readonly prompt = `${C.teal}imagoro${C.reset}${C.dim}:${C.reset}${C.blue}kao-scout${C.reset}$ `;
 
-  constructor(private readonly write: (s: string) => void) {}
+  private readonly compact: boolean;
+
+  constructor(
+    private readonly write: (s: string) => void,
+    options?: { compact?: boolean }
+  ) {
+    this.compact = Boolean(options?.compact);
+  }
 
   start(): void {
-    this.write(`${BANNER}\r\n${this.prompt}`);
+    this.write(`${this.compact ? COMPACT_BANNER : BANNER}\r\n${this.prompt}`);
   }
 
   /** Run a command programmatically (e.g. from quick-action pills). */

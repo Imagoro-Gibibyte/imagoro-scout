@@ -433,7 +433,7 @@
 
 .pf-hero-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
   gap: var(--spacing-xl);
   align-items: start;
 }
@@ -486,8 +486,22 @@
 }
 
 .pf-trace-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--text-strong);
   font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-trace-bar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
 }
 
 .pf-trace-badge {
@@ -498,6 +512,48 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
+}
+
+.pf-trace-expand {
+  color: var(--text-muted);
+  font-size: 11px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pf-trace-expand:hover {
+  color: var(--teal);
+  text-decoration: underline;
+}
+
+.pf-hero-term-quickbar {
+  border-top: none;
+  padding: 6px 10px;
+}
+
+.pf-hero-term-host {
+  height: 310px;
+  padding: 8px 10px;
+  background: #0b1020;
+  overflow: hidden;
+}
+
+.pf-hero-term-host .xterm {
+  height: 100%;
+}
+
+.pf-hero-term-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+  border-top: 1px solid var(--border);
+  background: rgba(14, 22, 38, 0.82);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
 }
 
 .pf-trace-log {

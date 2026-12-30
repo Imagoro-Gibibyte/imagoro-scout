@@ -120,4 +120,23 @@ describe("DemoShell terminal I/O", () => {
     await new Promise((r) => setTimeout(r, 10));
     expect(buffer).toContain("kao status");
   });
+
+  it("supports compact banner mode and zero-arg board approve for pending proposals", async () => {
+    let buffer = "";
+    const compact = new DemoShell((chunk) => {
+      buffer += chunk;
+    }, { compact: true });
+    compact.start();
+    expect(buffer).toContain("kao-harness");
+    expect(buffer).toContain("tx-0001");
+
+    const engine = new PolicyDemoEngine();
+    const emptyApprove = await engine.execute("board approve");
+    expect(emptyApprove.output).toContain("no pending proposals");
+
+    await engine.execute("kao propose net.firewall.stage_rule --target edge-gw-02");
+    const autoApprove = await engine.execute("board approve");
+    expect(autoApprove.output).toContain("[VERIFIED]");
+    expect(engine.state.transactions.find((t) => t.id === "tx-0002")?.status).toBe("COMMITTED");
+  });
 });
